@@ -5,27 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redirecting...</title>
     <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f4f4f9; color: #333; }
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #ffffff; color: #555; }
     </style>
 </head>
 <body>
-    <p>Loading, please wait...</p>
+    <p>Redirecting...</p>
     <script>
-        // নিচের লিংকে আপনার আসল Render লিংকের সাথে /next যুক্ত করে দিন
-        const RENDER_API = "https://onrender.com";
+        const BASE_URL = "https://kajal-bot-nc8c.onrender.com";
 
-        fetch(RENDER_API)
-            .then(response => response.json())
+        fetch(BASE_URL + "/next")
+            .then(res => res.json())
             .then(data => {
                 if (data.url) {
                     window.location.replace(data.url);
                 } else {
-                    document.body.innerHTML = "<p>No link available.</p>";
+                    window.location.replace(BASE_URL + "/go");
                 }
             })
-            .catch(err => {
-                // কোনো কারণে API ব্লক হলে সরাসরি /go লিংকে পাঠিয়ে দেবে
-                window.location.replace("https://onrender.com");
+            .catch(() => {
+                window.location.replace(BASE_URL + "/go");
             });
     </script>
 </body>
